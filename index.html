@@ -7,12 +7,10 @@
     <style>
         :root {
             --bg-color: #09090d;
-            --card-bg: #111116;
             --neon-green: #1fe046;
             --neon-purple: #a014ff;
             --search-bg: #2a183d;
             --search-border: #5b2c86;
-            --photo-placeholder: #131c46;
             --text-main: #ffffff;
             --text-muted: #a1a1aa;
         }
@@ -42,7 +40,6 @@
             gap: 16px;
         }
 
-        /* 1. Шапка с логотипом DRILLHAK */
         .header-box {
             background: #000000;
             border: 1px solid #222;
@@ -54,7 +51,6 @@
             box-shadow: 0 8px 30px rgba(160, 20, 255, 0.15);
             user-select: none;
             cursor: pointer;
-            position: relative;
         }
 
         .logo {
@@ -76,7 +72,6 @@
             margin-left: -2px;
         }
 
-        /* 2. Строка поиска (фиолетовый блок) */
         .search-box {
             background: var(--search-bg);
             border: 2px solid var(--search-border);
@@ -93,7 +88,6 @@
         .search-box:focus-within {
             border-color: var(--neon-purple);
             box-shadow: 0 0 20px rgba(160, 20, 255, 0.45);
-            transform: translateY(-1px);
         }
 
         .search-input {
@@ -105,15 +99,10 @@
             width: 100%;
             border-bottom: 2px solid rgba(255, 255, 255, 0.3);
             padding-bottom: 4px;
-            transition: border-color 0.2s;
         }
 
         .search-input::placeholder {
             color: rgba(255, 255, 255, 0.45);
-        }
-
-        .search-input:focus {
-            border-bottom-color: #ffffff;
         }
 
         .search-icon {
@@ -125,7 +114,6 @@
             flex-shrink: 0;
         }
 
-        /* 3. Лента постов */
         .feed {
             display: flex;
             flex-direction: column;
@@ -142,14 +130,8 @@
             flex-direction: column;
             gap: 14px;
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
-            transition: transform 0.2s ease, border-color 0.2s ease;
         }
 
-        .post-card:hover {
-            border-color: #34224a;
-        }
-
-        /* Синий квадрат с фото / карусель */
         .media-wrapper {
             position: relative;
             width: 100%;
@@ -195,7 +177,6 @@
             pointer-events: none;
         }
 
-        /* Текст описания и ссылки */
         .post-text {
             font-size: 17px;
             font-weight: 600;
@@ -210,11 +191,6 @@
             color: var(--neon-green);
             text-decoration: none;
             border-bottom: 1px dashed var(--neon-green);
-            transition: opacity 0.2s;
-        }
-
-        .post-text a:hover {
-            opacity: 0.8;
         }
 
         .empty-state {
@@ -224,7 +200,6 @@
             font-size: 15px;
         }
 
-        /* Скрытая админ-панель */
         .admin-panel {
             display: none;
             background: #14121d;
@@ -274,11 +249,6 @@
             padding: 12px;
             cursor: pointer;
             font-size: 15px;
-            transition: transform 0.15s;
-        }
-
-        .admin-btn:active {
-            transform: scale(0.98);
         }
 
         .admin-btn-secondary {
@@ -313,14 +283,12 @@
 <body>
 
 <div class="container">
-    <!-- Шапка: 5 быстрых нажатий откроют вход для админа -->
     <header class="header-box" id="logoTrigger" title="DRILLHAK">
         <div class="logo">
             <span class="logo-drill">DRILL</span><span class="logo-hak">HAK</span>
         </div>
     </header>
 
-    <!-- Фиолетовая строка поиска -->
     <div class="search-box" onclick="document.getElementById('searchInput').focus()">
         <input 
             type="text" 
@@ -335,7 +303,6 @@
         </svg>
     </div>
 
-    <!-- Скрытая панель администратора -->
     <section class="admin-panel" id="adminPanel">
         <div class="admin-title">
             <span>Панель администратора</span>
@@ -346,3 +313,31 @@
         <button class="admin-btn" onclick="addPost()">+ Опубликовать в предпросмотр</button>
         <button class="admin-btn admin-btn-secondary" onclick="exportPostsCode()">📋 Скопировать код постов для GitHub</button>
         <p class="admin-hint">
+            Чтобы пост увидели все посетители: добавьте пост выше, нажмите «Скопировать код постов» и вставьте его вместо блока DEFAULT_POSTS в файле index.html на GitHub.
+        </p>
+    </section>
+
+    <main class="feed" id="feed"></main>
+</div>
+
+<script>
+    // ==========================================
+    // НАСТРОЙКИ АДМИНИСТРАТОРА И ПОСТОВ
+    // ==========================================
+    const ADMIN_PASSWORD = "drill2026";
+
+    const DEFAULT_POSTS = [
+        {
+            id: 1,
+            images: [
+                "https://unsplash.com",
+                "https://unsplash.com"
+            ],
+            text: "Тестовый пост DRILLHAK.\nЛистай фото влево/вправо.\nСсылка для примера: https://github.com"
+        }
+    ];
+
+    // ==========================================
+    // ЛОГИКА РАБОТЫ САЙТА
+    // ==========================================
+    let posts = JSON.parse(localStorage.getItem('drillhak_draft_posts')) || DEFAULT_POSTS;
